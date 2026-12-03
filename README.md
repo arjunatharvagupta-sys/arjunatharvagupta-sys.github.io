@@ -2,7 +2,7 @@
 
 > Paste a link or a topic. Get a bias score, both readings of the story, and the receipts.
 
-A small desktop app that takes a news URL or a search phrase, reads the coverage, and reports three things: **how the story leans**, a **left** reading and a **right** reading of the same facts, and the **sources** it actually read.
+A small Python app that takes a news URL or a search phrase, reads the coverage, and reports three things: **how the story leans**, a **left** reading and a **right** reading of the same facts, and the **sources** it actually read.
 
 Built with [NiceGUI](https://nicegui.io) — a Python UI in the browser, no frontend build step.
 
