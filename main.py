@@ -1,11 +1,16 @@
+import os
+
 from nicegui import ui, run
 import requests
 from bs4 import BeautifulSoup
 import re
 from urllib.parse import urlparse, quote_plus
 
-OPENROUTER_API_KEY = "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"
-SERPAPI_API_KEY = "b720e73e4f2fcb28810cfac1d7c9275ddc7353d147c78841ca01ca867377d3f7"
+# Keys come from the environment so they never live in the repo:
+#   export OPENROUTER_API_KEY="sk-or-v1-..."
+#   export SERPAPI_API_KEY="..."
+OPENROUTER_API_KEY = os.environ.get("OPENROUTER_API_KEY", "")
+SERPAPI_API_KEY = os.environ.get("SERPAPI_API_KEY", "")
 OPENROUTER_MODEL = "google/gemma-3n-e2b-it:free"
 LOADING_TEXT = "Gathering sources and analyzing"
 
