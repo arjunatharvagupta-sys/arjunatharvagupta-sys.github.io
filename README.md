@@ -35,7 +35,7 @@ A missing key degrades the app rather than crashing it: `get_response` returns a
 
 Get keys from [OpenRouter](https://openrouter.ai/keys) and [SerpApi](https://serpapi.com/manage-api-key).
 
-`main.py` ships with placeholders rather than keys — `sk-or-v1-REPLACE_WITH_YOUR_OPENROUTER_KEY` and `REPLACE_WITH_YOUR_SERPAPI_KEY`. Export the variables above and they take precedence; if you edit the file instead, put **your** key there and never commit it.
+`main.py` ships with placeholders rather than keys — `sk-or-v1-REPLACE_WITH_YOUR_OPENROUTER_KEY` and `REPLACE_WITH_YOUR_SERPAPI_KEY`. Export the variables above — they take precedence. Don't paste a key into `main.py`: it is tracked, so a key edited in there is a key committed.
 
 ### Configuration
 

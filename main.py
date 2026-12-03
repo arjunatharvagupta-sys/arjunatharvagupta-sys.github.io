@@ -9,14 +9,16 @@ from urllib.parse import urlparse, quote_plus
 # Keys come from the environment so they never live in the repo:
 #   export OPENROUTER_API_KEY="sk-or-v1-..."
 #   export SERPAPI_API_KEY="..."
-OPENROUTER_API_KEY = os.environ.get("OPENROUTER_API_KEY", "sk-or-v1-REPLACE_WITH_YOUR_OPENROUTER_KEY")
-SERPAPI_API_KEY = os.environ.get("SERPAPI_API_KEY", "REPLACE_WITH_YOUR_SERPAPI_KEY")
+OPENROUTER_KEY_PLACEHOLDER = "sk-or-v1-REPLACE_WITH_YOUR_OPENROUTER_KEY"
+SERPAPI_KEY_PLACEHOLDER = "REPLACE_WITH_YOUR_SERPAPI_KEY"
+OPENROUTER_API_KEY = os.environ.get("OPENROUTER_API_KEY", OPENROUTER_KEY_PLACEHOLDER)
+SERPAPI_API_KEY = os.environ.get("SERPAPI_API_KEY", SERPAPI_KEY_PLACEHOLDER)
 OPENROUTER_MODEL = "google/gemma-3n-e2b-it:free"
 LOADING_TEXT = "Gathering sources and analyzing"
 
 
 def get_response(prompt, model=OPENROUTER_MODEL, max_tokens=600):
-    if not OPENROUTER_API_KEY or OPENROUTER_API_KEY.startswith("sk-or-v1-REPLACE_WITH_YOUR_OPENROUTER_KEY"):
+    if not OPENROUTER_API_KEY or OPENROUTER_API_KEY == OPENROUTER_KEY_PLACEHOLDER:
         return ""
     try:
         resp = requests.post("https://openrouter.ai/api/v1/chat/completions",
@@ -36,7 +38,7 @@ def get_response(prompt, model=OPENROUTER_MODEL, max_tokens=600):
 
 
 def serpapi_search_news(query, num_results=5):
-    if not SERPAPI_API_KEY or SERPAPI_API_KEY.startswith("REPLACE_WITH_YOUR_SERPAPI_KEY"):
+    if not SERPAPI_API_KEY or SERPAPI_API_KEY == SERPAPI_KEY_PLACEHOLDER:
         return []
     params = {
         "engine": "google",
