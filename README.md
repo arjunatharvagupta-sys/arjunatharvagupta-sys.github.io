@@ -23,8 +23,8 @@ The layout is deliberately symmetrical. The point isn't which card you agree wit
 ```bash
 pip install nicegui requests beautifulsoup4
 
-export OPENROUTER_API_KEY="sk-or-v1-..."
-export SERPAPI_API_KEY="..."
+export OPENROUTER_API_KEY="sk-or-v1-..."   # your own key
+export SERPAPI_API_KEY="..."                # your own key
 
 python main.py
 ```
@@ -34,6 +34,8 @@ NiceGUI opens the app in your browser on its default port (8080).
 A missing key degrades the app rather than crashing it: `get_response` returns an empty string and the news search returns nothing. Without a key, a **topic** run produces the "Unable to fetch content from sources" placeholder at a bias of 0.00, while a **URL** run still fetches the article — that needs no key — and renders real source text with plain summaries and the canned why-paragraphs below.
 
 Get keys from [OpenRouter](https://openrouter.ai/keys) and [SerpApi](https://serpapi.com/manage-api-key).
+
+`main.py` ships with placeholders rather than keys — `sk-or-v1-REPLACE_WITH_YOUR_OPENROUTER_KEY` and `REPLACE_WITH_YOUR_SERPAPI_KEY`. Export the variables above and they take precedence; if you edit the file instead, put **your** key there and never commit it.
 
 ### Configuration
 

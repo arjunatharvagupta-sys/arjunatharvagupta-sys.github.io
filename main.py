@@ -9,8 +9,8 @@ from urllib.parse import urlparse, quote_plus
 # Keys come from the environment so they never live in the repo:
 #   export OPENROUTER_API_KEY="sk-or-v1-..."
 #   export SERPAPI_API_KEY="..."
-OPENROUTER_API_KEY = os.environ.get("OPENROUTER_API_KEY", "")
-SERPAPI_API_KEY = os.environ.get("SERPAPI_API_KEY", "")
+OPENROUTER_API_KEY = os.environ.get("OPENROUTER_API_KEY", "sk-or-v1-REPLACE_WITH_YOUR_OPENROUTER_KEY")
+SERPAPI_API_KEY = os.environ.get("SERPAPI_API_KEY", "REPLACE_WITH_YOUR_SERPAPI_KEY")
 OPENROUTER_MODEL = "google/gemma-3n-e2b-it:free"
 LOADING_TEXT = "Gathering sources and analyzing"
 
